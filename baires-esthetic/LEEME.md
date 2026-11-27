@@ -76,3 +76,20 @@ Al pasar a producción, buscá los comentarios `DEMO` y borrá lo que indican:
 4. `styles.css` — el bloque `/* --- DEMO: marca de propuesta --- */` (opcional, no molesta si queda).
 
 Son tres borrados en `index.html`. Nada más depende de eso.
+
+---
+
+## Demo en un solo archivo (para abrir desde el teléfono)
+
+```bash
+python3 tools/build-demo.py
+```
+
+Genera `baires-esthetic-demo.html` en la carpeta de arriba: el sitio entero
+—CSS, JavaScript e imágenes en base64— dentro de un único archivo de ~450 KB.
+Se manda por WhatsApp o mail como documento y se abre tocándolo, sin servidor
+ni carpeta de assets. Funciona incluso sin conexión (ahí cambian las
+tipografías, porque las de Google no se pueden descargar).
+
+Hay que volver a correrlo cada vez que se cambie `index.html`, `styles.css`,
+`main.js` o `lib/manifest.js`.
