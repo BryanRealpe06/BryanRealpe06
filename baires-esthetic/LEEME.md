@@ -62,3 +62,17 @@ python3 -m http.server 8765
 ```
 
 También funciona haciendo doble clic en `index.html` (no usa módulos ES).
+
+---
+
+## Quitar la marca de "propuesta de diseño"
+
+Esta copia lleva una marca que aclara que todavía no es el sitio oficial.
+Al pasar a producción, buscá los comentarios `DEMO` y borrá lo que indican:
+
+1. `index.html` — los dos `<meta property="og:...">` marcados, restaurándolos a los textos del negocio.
+2. `index.html` — el `<p class="demo-bar">` dentro del `<header>`.
+3. `index.html` — el `<span class="foot__demo">` del pie.
+4. `styles.css` — el bloque `/* --- DEMO: marca de propuesta --- */` (opcional, no molesta si queda).
+
+Son tres borrados en `index.html`. Nada más depende de eso.

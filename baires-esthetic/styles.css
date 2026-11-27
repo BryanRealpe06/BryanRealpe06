@@ -109,6 +109,17 @@ fieldset{border:0;padding:0;min-width:0}
 
 .stars{color:var(--gold);letter-spacing:.12em;font-size:.86em}
 
+/* --- DEMO: marca de propuesta (borrar junto con el markup) --- */
+.demo-bar{
+  margin:0;padding:.55rem 1.1rem;text-align:center;line-height:1.5;
+  background:#070709;border-bottom:1px solid var(--gold-line);
+  font-family:var(--caps);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(243,238,228,.52);
+}
+.demo-bar b{color:var(--gold);font-weight:500}
+.foot__demo{color:rgba(243,238,228,.28)}
+@media (max-width:719px){.foot__bar{justify-content:center;text-align:center}}
+
 /* --- NAV --- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .5s var(--ease-out),backdrop-filter .5s,border-color .5s}
 .nav::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--gold-line);opacity:0;transition:opacity .5s}
@@ -148,7 +159,7 @@ fieldset{border:0;padding:0;min-width:0}
 /* --- HERO --- */
 .hero{
   position:relative;min-height:100svh;display:flex;align-items:center;
-  padding-block:8rem 5rem;overflow:hidden;isolation:isolate;
+  padding-block:9.5rem 5rem;overflow:hidden;isolation:isolate;
 }
 .hero__aura{position:absolute;inset:-20% -10%;z-index:0;filter:blur(90px);opacity:.55}
 .hero__aura i{position:absolute;display:block;border-radius:50%}
