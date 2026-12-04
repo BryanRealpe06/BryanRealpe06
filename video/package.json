@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render Conintesm out/conintesm.mp4 --codec h264 --crf 18",
+    "render": "remotion render Conintesm out/conintesm-con-voz.mp4 --codec h264 --crf 18",
     "still": "remotion still Conintesm out/still.png"
   },
   "dependencies": {

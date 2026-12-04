@@ -8,9 +8,25 @@ Escenas: 1) Gancho "¿Estás cometiendo errores…? Una glosa mañana" · 2) Peq
 ```bash
 npm install
 npm run studio        # editor visual en el navegador (cambiar textos, tiempos, colores)
-npm run render        # genera out/conintesm.mp4
+npm run render        # genera out/conintesm-con-voz.mp4
 ```
 
 - Textos y tiempos: `src/Main.tsx` (objeto `S` = duración de cada escena en frames).
 - Recursos: `public/` (persona recortada, logo, fuentes Inter, música y efectos generados).
 - Si Remotion no puede descargar Chrome, usar uno local: `REMOTION_CHROME=/ruta/a/chrome npm run render`.
+
+## Narración (voz)
+
+Voz generada con **Kokoro** (TTS neuronal gratuito y offline, voz `ef_dora`, español).
+El guion está en `scripts/voice.py`; al ejecutarlo se regeneran los audios de `public/voice/`
+y `src/timeline.json`, que sincroniza cada animación con la frase hablada.
+
+```bash
+pip install kokoro-onnx soundfile
+# descargar kokoro-v1.0.onnx y voices-v1.0.bin desde
+# https://github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0) a una carpeta, p.ej. models/
+python3 scripts/voice.py models/      # narración + línea de tiempo
+python3 scripts/music.py              # música ajustada a la nueva duración
+npm run render
+ffmpeg -i out/conintesm-con-voz.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 -c:a aac final.mp4   # volumen para redes
+```

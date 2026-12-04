@@ -1,0 +1,214 @@
+{
+ "hook": {
+  "from": 0,
+  "dur": 165,
+  "segs": {
+   "title": {
+    "from": 15,
+    "dur": 82,
+    "words": 7
+   },
+   "banner": {
+    "from": 102,
+    "dur": 33,
+    "words": 3
+   }
+  }
+ },
+ "problem": {
+  "from": 165,
+  "dur": 629,
+  "segs": {
+   "title": {
+    "from": 14,
+    "dur": 81,
+    "words": 7
+   },
+   "i1": {
+    "from": 108,
+    "dur": 77,
+    "words": 6
+   },
+   "i2": {
+    "from": 194,
+    "dur": 76,
+    "words": 6
+   },
+   "i3": {
+    "from": 278,
+    "dur": 70,
+    "words": 5
+   },
+   "i4": {
+    "from": 357,
+    "dur": 70,
+    "words": 6
+   },
+   "banner": {
+    "from": 442,
+    "dur": 153,
+    "words": 14
+   }
+  }
+ },
+ "conseq": {
+  "from": 794,
+  "dur": 768,
+  "segs": {
+   "tag": {
+    "from": 14,
+    "dur": 47,
+    "words": 3
+   },
+   "title": {
+    "from": 69,
+    "dur": 80,
+    "words": 8
+   },
+   "sub": {
+    "from": 161,
+    "dur": 92,
+    "words": 7
+   },
+   "i1": {
+    "from": 262,
+    "dur": 47,
+    "words": 4
+   },
+   "i2": {
+    "from": 316,
+    "dur": 51,
+    "words": 3
+   },
+   "i3": {
+    "from": 374,
+    "dur": 48,
+    "words": 4
+   },
+   "i4": {
+    "from": 430,
+    "dur": 64,
+    "words": 4
+   },
+   "banner": {
+    "from": 509,
+    "dur": 226,
+    "words": 16
+   }
+  }
+ },
+ "solution": {
+  "from": 1562,
+  "dur": 602,
+  "segs": {
+   "tag": {
+    "from": 14,
+    "dur": 23,
+    "words": 2
+   },
+   "title": {
+    "from": 44,
+    "dur": 66,
+    "words": 6
+   },
+   "sub": {
+    "from": 122,
+    "dur": 37,
+    "words": 3
+   },
+   "i1": {
+    "from": 166,
+    "dur": 61,
+    "words": 5
+   },
+   "i2": {
+    "from": 235,
+    "dur": 49,
+    "words": 4
+   },
+   "i3": {
+    "from": 291,
+    "dur": 54,
+    "words": 5
+   },
+   "i4": {
+    "from": 353,
+    "dur": 47,
+    "words": 3
+   },
+   "i5": {
+    "from": 407,
+    "dur": 64,
+    "words": 5
+   },
+   "banner": {
+    "from": 486,
+    "dur": 82,
+    "words": 8
+   }
+  }
+ },
+ "pillars": {
+  "from": 2164,
+  "dur": 159,
+  "segs": {
+   "title": {
+    "from": 14,
+    "dur": 33,
+    "words": 3
+   },
+   "p1": {
+    "from": 55,
+    "dur": 21,
+    "words": 1
+   },
+   "p2": {
+    "from": 83,
+    "dur": 20,
+    "words": 1
+   },
+   "p3": {
+    "from": 109,
+    "dur": 20,
+    "words": 1
+   }
+  }
+ },
+ "cta": {
+  "from": 2323,
+  "dur": 382,
+  "segs": {
+   "title": {
+    "from": 14,
+    "dur": 74,
+    "words": 6
+   },
+   "sub": {
+    "from": 98,
+    "dur": 51,
+    "words": 6
+   },
+   "button": {
+    "from": 158,
+    "dur": 37,
+    "words": 2
+   },
+   "w1": {
+    "from": 209,
+    "dur": 20,
+    "words": 1
+   },
+   "w2": {
+    "from": 234,
+    "dur": 20,
+    "words": 1
+   },
+   "w3": {
+    "from": 259,
+    "dur": 21,
+    "words": 1
+   }
+  }
+ },
+ "total": 2705
+}
