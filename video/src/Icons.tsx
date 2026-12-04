@@ -1,0 +1,91 @@
+import React from 'react';
+
+// Iconos de línea (24x24) dibujados en amarillo, estilo de las piezas originales.
+const P: Record<string, React.ReactNode> = {
+  docEdit: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" />
+      <path d="M14 3v5h5M14 3l5 5v3" />
+      <path d="M8 10h5M8 14h3" />
+      <path d="M18.5 13.5l2 2L15 21h-2v-2z" />
+    </>
+  ),
+  folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18" />,
+  scale: (
+    <>
+      <path d="M12 3v18M7 21h10M5 7h14M12 5" />
+      <path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <rect x="9" y="2.5" width="6" height="3" rx="1" />
+      <path d="M8.5 10h7M8.5 13.5h7M8.5 17h5" />
+    </>
+  ),
+  fileX: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M10 12l4 4M14 12l-4 4" />
+    </>
+  ),
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="10" cy="10" r="6" />
+      <path d="M14.5 14.5L21 21" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z" />
+      <path d="M6 9h3M6 12h3M15 9h3M15 12h3" />
+    </>
+  ),
+  checkCircle: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l2.7 2.7L16 10" />
+    </>
+  ),
+  fileCheck: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M9 14l2 2 4-4" />
+    </>
+  ),
+  shieldCheck: (
+    <>
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+      <path d="M8.5 12l2.5 2.5 4.5-4.5" />
+    </>
+  ),
+};
+
+export type IconName = keyof typeof P;
+
+const withDraw = (node: React.ReactNode, draw: number): React.ReactNode =>
+  React.Children.map(node, (c) => {
+    if (!React.isValidElement(c)) return c;
+    const el = c as React.ReactElement<any>;
+    if (el.type === React.Fragment) return withDraw(el.props.children, draw);
+    return React.cloneElement(el, {pathLength: 1, strokeDasharray: '1 1', strokeDashoffset: 1 - draw});
+  });
+
+export const Icon: React.FC<{name: IconName; size: number; draw: number; color?: string}> = ({
+  name,
+  size,
+  draw,
+  color = '#F5B800',
+}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+    {withDraw(P[name], draw)}
+  </svg>
+);
