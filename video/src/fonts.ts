@@ -12,3 +12,7 @@ const FONT_FILES: [string, string, string][] = [
 FONT_FILES.forEach(([file, weight, style]) =>
   loadFont({family: fontFamily, url: staticFile(`fonts/Inter-${file}.otf`), weight, style}),
 );
+
+// Emojis a color (para el reel estilo creador de contenido)
+export const emojiFamily = 'Noto Color Emoji';
+loadFont({family: emojiFamily, url: staticFile('fonts/NotoColorEmoji.ttf'), weight: '400'});

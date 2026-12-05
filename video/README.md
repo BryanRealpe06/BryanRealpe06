@@ -41,3 +41,15 @@ python3 scripts/voice.py models/ bryan                       # voz + src/timelin
 python3 scripts/music.py 53 music-bryan.wav 112 tech         # música (duración en segundos)
 npm run render:bryan
 ```
+
+## Reel creador de contenido: 5 hábitos de ciberseguridad
+
+Composición `CiberseguridadReel` (`src/Ciber.tsx`): ~42 s, subtítulos palabra por palabra, pantallas simuladas, SFX.
+Guion en `GUION-ciberseguridad.md`.
+
+```bash
+python3 scripts/voice.py models/ ciber                       # voz + tiempos por palabra + envolvente
+python3 scripts/music.py 43 music-ciber.wav 124 tech
+python3 scripts/sfx.py                                       # efectos (pop, click, ding, success, error)
+npm run render:ciber
+```
