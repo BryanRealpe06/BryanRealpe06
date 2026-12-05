@@ -1,6 +1,12 @@
 import os
 import numpy as np, wave
-SR=44100; BPM=104; beat=60/BPM; DUR=90.76666666666667
+import sys
+# Uso: python3 scripts/music.py <duracion_seg> [archivo_salida] [bpm] [estilo: calma|tech]
+DUR=float(sys.argv[1]) if len(sys.argv)>1 else 91.0
+OUT=sys.argv[2] if len(sys.argv)>2 else 'music.wav'
+BPM=float(sys.argv[3]) if len(sys.argv)>3 else 104
+STYLE=sys.argv[4] if len(sys.argv)>4 else 'calma'
+SR=44100; beat=60/BPM
 N=int(SR*DUR); out=np.zeros((N,2))
 def note(m): return 440*2**((m-69)/12)
 def lp(x,a):  # one-pole lowpass
@@ -12,8 +18,10 @@ def add(sig,t0,pan=0.0,g=1.0):
     if i>=N: return
     out[i:j,0]+=sig[:j-i]*g*(1-pan)/1; out[i:j,1]+=sig[:j-i]*g*(1+pan)/1
 # chords (A minor feel -> uplifting): Am F C G
-prog=[[57,60,64],[53,57,60],[48,55,60,64],[55,59,62]]
-bass=[45,41,48,43]
+if STYLE=='tech':  # Em C G D, más brillante
+    prog=[[52,55,59],[48,52,55,59],[55,59,62],[50,54,57]]; bass=[40,36,43,38]
+else:
+    prog=[[57,60,64],[53,57,60],[48,55,60,64],[55,59,62]]; bass=[45,41,48,43]
 bar=4*beat
 t=0; k=0
 rng=np.random.default_rng(1)
@@ -30,11 +38,12 @@ while t<DUR:
     # arpeggio 8ths (from bar 2)
     if t>=bar*1-0.01:
         arp=[ch[0]+12,ch[1]+12,ch[2]+12,ch[1]+12]
-        for s in range(8):
+        steps=16 if STYLE=='tech' else 8
+        for s in range(steps):
             pl=np.arange(int(0.5*SR))/SR
             m=arp[s%4]
             p=(np.sin(2*np.pi*note(m)*pl)+0.4*np.sin(4*np.pi*note(m)*pl))*np.exp(-pl*7)*np.minimum(pl/0.004,1)
-            add(p*0.045,t+s*beat/2,pan=0.4 if s%2 else -0.4)
+            add(p*(0.035 if STYLE=='tech' else 0.045),t+s*beat*4/steps,pan=0.4 if s%2 else -0.4)
     # drums from bar 3
     if t>=bar*2-0.01:
         for s in range(4):
@@ -56,7 +65,7 @@ out/=np.max(np.abs(out))*1.15
 def save(name,x):
     x=(np.clip(x,-1,1)*32767).astype(np.int16)
     w=wave.open(name,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes()); w.close()
-save(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'public','')+'music.wav',out)
+save(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'public','')+OUT,out)
 # whoosh
 L=int(0.7*SR); n=rng.standard_normal(L); tt=np.arange(L)/SR
 y=np.zeros(L); s=0

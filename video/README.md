@@ -30,3 +30,14 @@ python3 scripts/music.py              # música ajustada a la nueva duración
 npm run render
 ffmpeg -i out/conintesm-con-voz.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 -c:a aac final.mp4   # volumen para redes
 ```
+
+## Reel de perfil: Ing. Bryan Realpe
+
+Composición `BryanRealpe` (`src/Bryan.tsx`): ~52 s, paleta azul/verde del flyer, voz masculina (`em_alex`).
+Guion completo en `GUION-bryan-realpe.md`.
+
+```bash
+python3 scripts/voice.py models/ bryan                       # voz + src/timeline-bryan.json
+python3 scripts/music.py 53 music-bryan.wav 112 tech         # música (duración en segundos)
+npm run render:bryan
+```

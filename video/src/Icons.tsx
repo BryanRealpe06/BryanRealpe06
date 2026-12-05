@@ -67,6 +67,55 @@ const P: Record<string, React.ReactNode> = {
       <path d="M8.5 12l2.5 2.5 4.5-4.5" />
     </>
   ),
+  robot: (
+    <>
+      <rect x="4" y="8" width="16" height="11" rx="3" />
+      <path d="M12 8V4.5M10.5 4h3M2 12v4M22 12v4" />
+      <circle cx="9" cy="13" r="1.3" />
+      <circle cx="15" cy="13" r="1.3" />
+      <path d="M9.5 16.5h5" />
+    </>
+  ),
+  workflow: (
+    <>
+      <rect x="2.5" y="9" width="5" height="6" rx="1.2" />
+      <rect x="16.5" y="3" width="5" height="6" rx="1.2" />
+      <rect x="16.5" y="15" width="5" height="6" rx="1.2" />
+      <path d="M7.5 12h4M11.5 12V6h5M11.5 12v6h5" />
+    </>
+  ),
+  trendUp: <path d="M3 20h18M4 16l5-5 4 3 7-7M15 7h5v5" />,
+  alert: (
+    <>
+      <path d="M12 3l10 18H2z" />
+      <path d="M12 10v5M12 18v.01" />
+    </>
+  ),
+  gauge: (
+    <>
+      <path d="M3.5 17a9 9 0 1 1 17 0" />
+      <path d="M12 14l4.5-5M6 17h12" />
+    </>
+  ),
+  shieldLock: (
+    <>
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+      <rect x="9" y="11" width="6" height="5" rx="1" />
+      <path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M4 20V14M9 20V10M14 20v-7M19 20V6M3 21h18" />
+      <path d="M4 10l5-4 5 3 6-5" />
+    </>
+  ),
+  handshake: (
+    <>
+      <path d="M2 11l4-4 4 2 3-2 4 1 5 3" />
+      <path d="M2 11l5 6 2-1 2 2 2-1 2 1 4-5M9 9l3 3M13 12l2 2" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof P;

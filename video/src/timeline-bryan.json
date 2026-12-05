@@ -1,0 +1,164 @@
+{
+ "hook": {
+  "from": 0,
+  "dur": 162,
+  "segs": {
+   "title": {
+    "from": 10,
+    "dur": 85,
+    "words": 8
+   },
+   "banner": {
+    "from": 102,
+    "dur": 42,
+    "words": 4
+   }
+  }
+ },
+ "intro": {
+  "from": 162,
+  "dur": 198,
+  "segs": {
+   "tag": {
+    "from": 10,
+    "dur": 53,
+    "words": 5
+   },
+   "title": {
+    "from": 66,
+    "dur": 114,
+    "words": 8
+   }
+  }
+ },
+ "auto": {
+  "from": 360,
+  "dur": 359,
+  "segs": {
+   "tag": {
+    "from": 10,
+    "dur": 28,
+    "words": 2
+   },
+   "title": {
+    "from": 41,
+    "dur": 93,
+    "words": 8
+   },
+   "i1": {
+    "from": 141,
+    "dur": 75,
+    "words": 7
+   },
+   "i2": {
+    "from": 222,
+    "dur": 56,
+    "words": 5
+   },
+   "i3": {
+    "from": 284,
+    "dur": 57,
+    "words": 4
+   }
+  }
+ },
+ "audit": {
+  "from": 719,
+  "dur": 375,
+  "segs": {
+   "tag": {
+    "from": 10,
+    "dur": 21,
+    "words": 2
+   },
+   "title": {
+    "from": 35,
+    "dur": 66,
+    "words": 5
+   },
+   "i1": {
+    "from": 108,
+    "dur": 58,
+    "words": 5
+   },
+   "i2": {
+    "from": 172,
+    "dur": 45,
+    "words": 4
+   },
+   "i3": {
+    "from": 223,
+    "dur": 56,
+    "words": 4
+   },
+   "banner": {
+    "from": 289,
+    "dur": 67,
+    "words": 6
+   }
+  }
+ },
+ "more": {
+  "from": 1094,
+  "dur": 155,
+  "segs": {
+   "title": {
+    "from": 10,
+    "dur": 19,
+    "words": 1
+   },
+   "p1": {
+    "from": 32,
+    "dur": 27,
+    "words": 1
+   },
+   "p2": {
+    "from": 61,
+    "dur": 32,
+    "words": 3
+   },
+   "p3": {
+    "from": 95,
+    "dur": 44,
+    "words": 3
+   }
+  }
+ },
+ "cta": {
+  "from": 1249,
+  "dur": 322,
+  "segs": {
+   "title": {
+    "from": 10,
+    "dur": 59,
+    "words": 4
+   },
+   "sub": {
+    "from": 71,
+    "dur": 37,
+    "words": 4
+   },
+   "button": {
+    "from": 117,
+    "dur": 38,
+    "words": 3
+   },
+   "w1": {
+    "from": 166,
+    "dur": 24,
+    "words": 1
+   },
+   "w2": {
+    "from": 193,
+    "dur": 17,
+    "words": 1
+   },
+   "w3": {
+    "from": 214,
+    "dur": 18,
+    "words": 1
+   }
+  }
+ },
+ "total": 1571
+}

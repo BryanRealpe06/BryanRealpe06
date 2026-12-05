@@ -11,21 +11,9 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import {loadFont} from '@remotion/fonts';
+import {fontFamily} from './fonts';
 import {Icon, IconName} from './Icons';
 import TL from './timeline.json';
-
-// Fuente Inter empaquetada en public/fonts (no depende de internet al renderizar)
-const fontFamily = 'Inter';
-const FONT_FILES: [string, string, string][] = [
-  ['Regular', '400', 'normal'], ['Medium', '500', 'normal'], ['SemiBold', '600', 'normal'],
-  ['Bold', '700', 'normal'], ['ExtraBold', '800', 'normal'], ['Black', '900', 'normal'],
-  ['SemiBoldItalic', '600', 'italic'], ['BoldItalic', '700', 'italic'],
-  ['ExtraBoldItalic', '800', 'italic'], ['BlackItalic', '900', 'italic'],
-];
-FONT_FILES.forEach(([file, weight, style]) =>
-  loadFont({family: fontFamily, url: staticFile(`fonts/Inter-${file}.otf`), weight, style}),
-);
 
 // Paleta tomada de las piezas originales
 const NAVY = '#26237A';
