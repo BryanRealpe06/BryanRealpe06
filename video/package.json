@@ -7,7 +7,8 @@
     "render": "remotion render Conintesm out/conintesm-con-voz.mp4 --codec h264 --crf 18",
     "still": "remotion still Conintesm out/still.png",
     "render:bryan": "remotion render BryanRealpe out/reel-bryan-realpe.mp4 --codec h264 --crf 18",
-    "render:ciber": "remotion render CiberseguridadReel out/reel-ciberseguridad.mp4 --codec h264 --crf 18"
+    "render:ciber": "remotion render CiberseguridadReel out/reel-ciberseguridad.mp4 --codec h264 --crf 18",
+    "render:sri": "remotion render SriEstadoTributario out/reel-sri-estado-tributario.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

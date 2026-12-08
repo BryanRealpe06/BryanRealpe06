@@ -20,14 +20,14 @@ import TL from './timeline-ciber.json';
  * La línea de tiempo (src/timeline-ciber.json) la genera: python3 scripts/voice.py <modelos> ciber
  */
 
-const BLUE = '#0B3F95';
-const DEEP = '#061A47';
-const MID = '#2C6FD6';
-const GREEN = '#3BAA35';
-const LIME = '#86E04F';
-const RED = '#E5484D';
-const FONT = `${fontFamily}, "${emojiFamily}"`;
-const EMOJI: React.CSSProperties = {fontFamily: `"${emojiFamily}"`};
+export const BLUE = '#0B3F95';
+export const DEEP = '#061A47';
+export const MID = '#2C6FD6';
+export const GREEN = '#3BAA35';
+export const LIME = '#86E04F';
+export const RED = '#E5484D';
+export const FONT = `${fontFamily}, "${emojiFamily}"`;
+export const EMOJI: React.CSSProperties = {fontFamily: `"${emojiFamily}"`};
 
 type Seg = {from: number; dur: number; words: number; caption: [string, number][]};
 type SceneKey = 'hook' | 'intro' | 't1' | 't2' | 't3' | 't4' | 't5' | 'cta';
@@ -36,15 +36,15 @@ export const CIBER_TOTAL = T.total;
 const SCENES: SceneKey[] = ['hook', 'intro', 't1', 't2', 't3', 't4', 't5', 'cta'];
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const sp = (f: number, cfg: Partial<{damping: number; stiffness: number; mass: number}> = {}) =>
+export const sp = (f: number, cfg: Partial<{damping: number; stiffness: number; mass: number}> = {}) =>
   spring({frame: f, fps: 30, config: {damping: 12, stiffness: 140, mass: 0.6, ...cfg}});
-const lin = (f: number, a: number, b: number, from = 0, to = 1, ease?: (t: number) => number) =>
+export const lin = (f: number, a: number, b: number, from = 0, to = 1, ease?: (t: number) => number) =>
   interpolate(f, [a, b], [from, to], {...clamp, easing: ease});
 const S = (scene: SceneKey, id: string) => T[scene].segs[id];
 // frame (local) en que se dice una palabra del subtítulo
 const wordAt = (scene: SceneKey, id: string, index: number) => S(scene, id).caption[Math.min(index, S(scene, id).caption.length - 1)][1];
 
-const Sfx: React.FC<{at: number; src: string; volume?: number}> = ({at, src, volume = 0.6}) => (
+export const Sfx: React.FC<{at: number; src: string; volume?: number}> = ({at, src, volume = 0.6}) => (
   <Sequence from={Math.max(0, Math.round(at))} layout="none">
     <Audio src={staticFile(src)} volume={volume} />
   </Sequence>
@@ -52,7 +52,7 @@ const Sfx: React.FC<{at: number; src: string; volume?: number}> = ({at, src, vol
 
 /* ---------- fondo y capas persistentes ---------- */
 
-const Background: React.FC = () => {
+export const Background: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: `linear-gradient(165deg, ${DEEP} 0%, #0A2E73 55%, ${BLUE} 100%)`}}>
@@ -212,7 +212,7 @@ const Host: React.FC<{scene: SceneKey; width?: number}> = ({scene, width = 980})
 
 /* ---------- utilidades visuales ---------- */
 
-const Card: React.FC<{top: number; delay?: number; width?: number; children: React.ReactNode; style?: React.CSSProperties; from?: 'left' | 'right' | 'up'}> = ({
+export const Card: React.FC<{top: number; delay?: number; width?: number; children: React.ReactNode; style?: React.CSSProperties; from?: 'left' | 'right' | 'up'}> = ({
   top,
   delay = 0,
   width = 880,
@@ -244,7 +244,7 @@ const Card: React.FC<{top: number; delay?: number; width?: number; children: Rea
   );
 };
 
-const Stamp: React.FC<{text: string; at: number; color?: string; top: number; left?: number; rotate?: number; size?: number}> = ({text, at, color = RED, top, left = 140, rotate = -10, size = 84}) => {
+export const Stamp: React.FC<{text: string; at: number; color?: string; top: number; left?: number; rotate?: number; size?: number}> = ({text, at, color = RED, top, left = 140, rotate = -10, size = 84}) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const s = sp(f - at, {damping: 10, stiffness: 200, mass: 0.5});
@@ -272,7 +272,7 @@ const Stamp: React.FC<{text: string; at: number; color?: string; top: number; le
   );
 };
 
-const Sticker: React.FC<{text: string; at: number; top: number; left: number; rotate?: number; size?: number; bg?: string}> = ({text, at, top, left, rotate = -6, size = 50, bg = LIME}) => {
+export const Sticker: React.FC<{text: string; at: number; top: number; left: number; rotate?: number; size?: number; bg?: string}> = ({text, at, top, left, rotate = -6, size = 50, bg = LIME}) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const s = sp(f - at, {damping: 8, stiffness: 220, mass: 0.5});
@@ -299,7 +299,7 @@ const Sticker: React.FC<{text: string; at: number; top: number; left: number; ro
   );
 };
 
-const Cursor: React.FC<{path: [number, number, number][]; tapAt?: number}> = ({path, tapAt}) => {
+export const Cursor: React.FC<{path: [number, number, number][]; tapAt?: number}> = ({path, tapAt}) => {
   const f = useCurrentFrame();
   if (f < path[0][0]) return null;
   const x = interpolate(f, path.map((p) => p[0]), path.map((p) => p[1]), {...clamp, easing: Easing.inOut(Easing.cubic)});

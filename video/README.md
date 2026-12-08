@@ -53,3 +53,15 @@ python3 scripts/music.py 43 music-ciber.wav 124 tech
 python3 scripts/sfx.py                                       # efectos (pop, click, ding, success, error)
 npm run render:ciber
 ```
+
+## Video explicativo SRI: consulta de estado tributario
+
+Composición `SriEstadoTributario` (`src/Sri.tsx`), ~71 s. Voz: locución de ElevenLabs (`public/sri/locucion.mp3`).
+La grabación del portal (`public/sri/grabacion.mp4`) tiene cubiertos el RUC y el nombre del contribuyente.
+Frases y tiempos en `scripts/sri_timeline.py` (transcritas con Whisper y corregidas a mano).
+
+```bash
+python3 scripts/sri_timeline.py                              # src/timeline-sri.json
+python3 scripts/music.py 72 music-sri.wav 100 calma
+npm run render:sri
+```
